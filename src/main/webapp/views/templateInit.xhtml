@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8' ?> 
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+
+    <h:head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    
+        <title>Inicio Tech</title>
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+        <h:outputStylesheet  library="css" name="inicioClient.css" />
+         <h:outputStylesheet  library="css" name="topClient.css" />
+        <h:outputScript  library="js" name="modalUser.js"/>
+    </h:head>
+
+    <h:body>
+
+        <div id="top" class="top">
+            <ui:insert name="top">
+                <nav class="nav_client" >
+                    <ul>
+                        <li><i class="fa-solid fa-file"></i><a >Solicitudes</a></li>
+                        <li><i class="fa-solid fa-user"></i><a>Perfil</a></li>
+                        <li><i class="fa-regular fa-circle-question"></i><a>Ayuda</a></li>
+                        <li ><a onclick="return confirm('¿Desea Cerrar Sesion?')"  href="../index.xhtml" ><i class="fa-solid fa-arrow-right-from-bracket" ></i>Salir</a></li>
+                    </ul>
+                </nav>
+            </ui:insert>
+        </div>
+
+        <div id="content" class="center_content">
+            <ui:insert name="content"></ui:insert>
+        </div>
+
+        <h:panelGroup id="mensajesSwalUni" rendered="#{not empty facesContext.messageList}">
+            <script>
+                Swal.fire({
+                    icon: "#{facesContext.maximumSeverity.ordinal eq 0 ? 'success' : 'error'}",
+                    title: "#{facesContext.maximumSeverity.ordinal eq 0 ? 'Éxito' : 'Error'}",
+                    text: "#{facesContext.messageList[0].summary}",
+
+                    confirmButtonColor: 'blueviolet',
+                    confirmButtonText: 'Aceptar',
+                    background: '#424242',
+                    color: 'white', 
+                    iconColor: 'blueviolet',
+                    width: '400px',
+                    padding: '2rem',
+
+                });
+            </script>
+        </h:panelGroup>
+    </h:body>
+
+</html>

@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    <body>
+
+        <ui:composition template="./adminTemplate.xhtml">
+
+            <ui:define name="content">
+
+
+                <div class="profile-container">
+                    <h:commandButton onclick="openModalContraseña()" value="Crear Usuario"  styleClass="btn-success" />
+                    <table border="1"  style="border: solid 2px purple;" width="1000"  >
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Rol</th>
+                                <th>Nombres</th>
+                                <th>Apellido</th>
+                                <th>Correo Electrónico</th>
+                                <th>Nombre de Usuario</th>
+                                <th>Contraseña</th>
+                                <th>Acciones</th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <ui:repeat value="#{loginController.allUser()}"  var="user">
+                                <tr>
+                                    <td >#{user.idUser}</td>
+                                    <td >#{user.nombreRol}</td>
+                                    <td  >#{user.nombres}</td>
+                                    <td  >#{user.apellidos}</td>
+                                    <td  >#{user.email}</td>
+                                    <td  >#{user.username}</td>
+                                    <td >#{user.password}</td>
+
+                                    <td>
+                                        <h:form id="formTabla">
+                                            <h:commandButton value="Editar"  action="#{loginController.editarUsuarioUno(user)}"   styleClass="btn-success">
+                                                <f:ajax execute="@this" render="modalForm" onevent="openModalContraseña" /></h:commandButton> 
+                                            <h:commandButton id="btn-eliminar" onclick=" return confirm('¿Esta seguro de realizar esta accion? , No podra revertirla')" action="#{loginController.eliminarUsuario(user)}" styleClass="btn-elim" value="Eliminar" >
+                                            </h:commandButton>
+                                        </h:form>
+                                    </td>
+                                </tr>
+                            </ui:repeat>
+                        </tbody>
+                    </table>
+                </div>
+                <div id="change" class="change" style="display:none;">
+                    <div class="content-ido">
+                        <h:form id="modalForm" class="form_reg">
+
+                            <h2 >FORMULARIO PARA USUARIOS</h2>
+                            <div class="div_inp">
+                                <label for="id">ID</label>
+                                <h:inputText disabled="false" style="display: none" rendered="#{loginController.userdto.idUser == null}"  value="#{loginController.userdto.idUser}" class="inp" />
+                                <h:inputText disabled="true" rendered="#{loginController.userdto.idUser != null}" style="color: white;"  value="#{loginController.userdto.idUser}" class="inp" />
+                                <label for="rol">Rol</label>
+                                <h:inputText id="rol"  value="#{loginController.userdto.nombreRol}"  class="inp" />
+                                <label for="nombres">Nombre(s)</label>
+                                <h:inputText id="nombres"  value="#{loginController.userdto.nombres}"   class="inp" />
+                                <label for="apellidos">Apellido(s)</label>  
+                                <h:inputText id="apellidos"  value="#{loginController.userdto.apellidos}"  class="inp" />
+                                <label for="email">Email</label>
+                                <h:inputText id="email"  value="#{loginController.userdto.email}"  class="inp" />
+                                <label for="username">Nombre de Usuario</label>
+                                <h:inputText autocomplete="false" id="username"  value="#{loginController.userdto.username}"   class="inp" />
+                                <label for="pass">Contraseña</label>
+                                <h:inputSecret autocomplete="false" disabled="false" rendered="#{loginController.userdto.idUser == null}"     value="#{loginController.userdto.password}"  class="inp" />
+                                <h:inputText  disabled="true" rendered="#{loginController.userdto.idUser != null}" style="color: white;"  value="#{loginController.userdto.password}"  class="inp" />
+                            </div>   
+                            <div class="div_btn">
+                                <h:commandButton value="Editar"
+                                                 action="#{loginController.actualizarUsuario()}" 
+                                                  
+                                                 rendered="#{loginController.userdto.idUser != null}" 
+                                                 class="btn_reg" ></h:commandButton>
+
+
+                                <h:commandButton value="Guardar" 
+                                                 action="#{loginController.actualizarUsuario()}" 
+                                                 rendered="#{loginController.userdto.idUser == null}" 
+                                                 styleClass="btn_reg" ></h:commandButton>
+                               
+                                <h:commandButton value="Cancelar"
+                                                 action="#{loginController.cancelar()}"
+                                                 onclick="closeModalPro()"
+                                                 styleClass="btn_reg" />
+         
+                            </div>
+
+                        </h:form>
+                    </div>
+                </div>
+            </ui:define>
+
+        </ui:composition>
+
+    </body>
+</html>

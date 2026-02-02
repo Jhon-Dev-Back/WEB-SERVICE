@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<catalog xmlns="urn:oasis:names:tc:entity:xmlns:xml:catalog" prefer="system">
+    <system systemId="http://localhost:8080/LoginSoap/registro?wsdl" uri="wsdl/localhost_8080/LoginSoap/registro.wsdl"/>
+    <system systemId="http://localhost:8080/LoginSoap/registro?xsd=1" uri="wsdl/localhost_8080/LoginSoap/registro.xsd_1.xsd"/>
+    <system systemId="http://localhost:8080/LoginSoap/login?wsdl" uri="wsdl/localhost_8080/LoginSoap/login.wsdl"/>
+    <system systemId="http://localhost:8080/LoginSoap/login?xsd=1" uri="wsdl/localhost_8080/LoginSoap/login.xsd_1.xsd"/>
+</catalog>

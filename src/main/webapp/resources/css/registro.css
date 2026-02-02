@@ -1,0 +1,95 @@
+*, a{
+    box-sizing: border-box;
+    text-decoration: none;  
+}
+
+body{
+    display: flex;
+    background: black;
+    padding: 0;
+    margin: 0;
+    height: 100vh;
+    align-content: center;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.form_reg{
+    
+    display: flex;
+    flex-direction: column;
+    width: 300px;
+    height: 590px;
+    box-shadow: purple -1px -1px 25px 12px  ;
+    padding: 20px;
+    border-radius: 6px;
+    h2{
+        color: white;
+        text-align: center;
+    }
+    label{
+        color:white;
+    }
+}
+
+.form_reg .div_inp{
+    display: flex;
+    flex-direction: column;
+}
+
+
+.form_reg:hover{
+    transform: translateY(-2px);
+}
+
+.form_reg label{
+    margin-top: 15px;
+    font-size: 17px;
+}
+.form_reg .inp{
+        margin-top: 5px;
+        height: 30px;
+        border-radius: 6px;
+        outline: none;
+}
+
+.form_reg .div_btn {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-top: 20px;
+   text-align: center;
+   align-items: center;
+}
+
+
+.btn_reg{
+    font-size: 17px;
+    border:none;
+    border-radius: 6px;
+    height: 35px;
+    width: 90px;
+    color: white;
+    background: black;
+    cursor: pointer;
+        box-shadow: purple -1px 5px 10px 4px  ;
+}
+
+.btn_reg:hover{
+    color:  blueviolet;
+    background: white;
+    transition: ease all 0.6s;
+}
+
+.div_btn a{
+    color: white;
+    margin-top: 20px;
+    font-size: 17px;
+}
+
+.div_btn a:hover{
+    color:blueviolet;
+    transition: all ease 0.6s;
+    cursor: pointer;
+}

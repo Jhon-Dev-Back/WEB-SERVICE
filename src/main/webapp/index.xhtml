@@ -1,0 +1,51 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+    <h:head>
+        <title>Login</title>
+        <h:outputStylesheet  library="css" name="index.css" />
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </h:head>
+    <h:body>
+        <h:form class="form_log">
+
+            <h2>BIENVENIDO A TECH</h2>
+            <div class="div_inp">
+                <label for="user">Email/Nombre de Usuario</label>
+                <h:inputText id="user" class="inp" value="#{loginController.username}" />
+                <label for="pass">Contraseña</label>
+                <h:inputSecret id="pass" class="inp" value="#{loginController.contrasenna}" />
+            </div>   
+            <div class="div_btn">
+                <h:commandButton  class="btn_log" action="#{loginController.initSesion()}"  value="Ingresar"/>
+                <a href="registro.xhtml">Registarte Aqui</a>
+            </div>
+            <script>
+
+            window.history.replaceState(null, null, window.location.href);
+
+        </script>
+
+        </h:form>
+        
+        <h:panelGroup id="mensajesSwalUni" rendered="#{not empty facesContext.messageList}">
+            <script>
+                Swal.fire({
+                    icon: "#{facesContext.maximumSeverity.ordinal eq 0 ? 'success' : 'error'}",
+                    title: "#{facesContext.maximumSeverity.ordinal eq 0 ? 'Éxito' : 'Error'}",
+                    text: "#{facesContext.messageList[0].summary}",
+
+                    confirmButtonColor: 'blueviolet',
+                    confirmButtonText: 'Aceptar',
+                    background: '#424242',
+                    color: 'white', 
+                    iconColor: 'blueviolet',
+                    width: '400px',
+                    padding: '2rem',
+
+                });
+            </script>
+        </h:panelGroup>
+    </h:body>
+</html>

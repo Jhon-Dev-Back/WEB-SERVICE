@@ -1,0 +1,56 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+    <h:head>
+        <title>Registro</title>
+        <h:outputStylesheet  library="css" name="registro.css" />
+        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </h:head>
+    <h:body>
+        <h:form class="form_reg">
+
+            <h2>REGISTRATE EN TECH</h2>
+            <div class="div_inp">
+                <label for="nombres">Nombre(s)</label>
+                <h:inputText id="nombres" value="#{registroController.users.nombres}" class="inp" />
+                <label for="apellidos">Apellido(s)</label>
+                <h:inputText id="apellidos" value="#{registroController.users.apellidos}" class="inp" />
+                <label for="email">Email</label>
+                <h:inputText id="email" value="#{registroController.users.email}" class="inp" />
+                <label for="username">Nombre de Usuario</label>
+                <h:inputText id="username" value="#{registroController.users.username}" class="inp" />
+                <label for="pass">Contraseña</label>
+                <h:inputSecret id="pass" value="#{registroController.users.password}" class="inp" />
+            </div>   
+            <div class="div_btn">
+                <h:commandButton class="btn_reg"  action="#{registroController.crearUsuarios()}" value="Registrar"/>
+                <a href="index.xhtml">Ir al login..</a>
+            </div>
+
+        </h:form>
+        <h:panelGroup id="mensajesSwalUni" rendered="#{not empty facesContext.messageList}">
+            <script>
+                Swal.fire({
+                    icon: "#{facesContext.maximumSeverity.ordinal eq 0 ? 'success' : 'error'}",
+                    title: "#{facesContext.maximumSeverity.ordinal eq 0 ? 'Éxito' : 'Error'}",
+                    text: "#{facesContext.messageList[0].summary}",
+                    confirmButtonColor: 'blueviolet',
+                    confirmButtonText: 'Aceptar',
+                    background: '#424242',
+                    color: 'white',
+                    iconColor: 'blueviolet',
+                    width: '400px',
+                    padding: '2rem',
+
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        if (#{facesContext.maximumSeverity.ordinal eq 0}) {
+                            window.location.href = "index.xhtml";
+                        }
+                    }
+                });
+            </script>
+        </h:panelGroup>
+    </h:body>
+</html>
